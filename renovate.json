@@ -109,12 +109,16 @@
       "automerge": true
     },
     {
-      "description": "Automerge Go toolchain patch releases (standard library security fixes, checked by govulncheck)",
+      "description": "Automerge Go toolchain and golang builder image patch releases (standard library security fixes, checked by govulncheck and the CI container build); both are in the Go version group, which only automerges when every update in it may",
       "matchDepNames": [
-        "go"
+        "go",
+        "golang",
+        "docker.io/library/golang"
       ],
       "matchDepTypes": [
-        "toolchain"
+        "toolchain",
+        "final",
+        "stage"
       ],
       "matchUpdateTypes": [
         "patch"
@@ -122,7 +126,7 @@
       "automerge": true
     },
     {
-      "description": "Automerge Go module patch/digest updates (minor/major stay manual)",
+      "description": "Automerge Go module minor/patch/digest updates; Renovate merges only after the tidy check, golangci-lint, govulncheck and the race tests pass (majors stay manual)",
       "matchManagers": [
         "gomod"
       ],
@@ -131,8 +135,34 @@
         "indirect"
       ],
       "matchUpdateTypes": [
+        "minor",
         "patch",
         "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Automerge golangci-lint minor/patch releases; findings from new linters fail the lint job, which blocks the automerge (majors stay manual)",
+      "matchDepNames": [
+        "golangci/golangci-lint"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Automerge semantic-release minor/patch releases; it only runs in the manual release workflow, where a failure stops before anything is published (majors stay manual)",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
       ],
       "automerge": true
     }
